@@ -7,9 +7,18 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+# node_modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# dist / build
 dist
 dist-ssr
+build
+.next
+out
+
 *.local
 
 # Editor directories and files
@@ -29,11 +38,6 @@ dist-ssr
 .env.development.local
 .env.test.local
 .env.production.local
-
-# build output
-.next
-out
-build
 
 # Vercel
 .vercel
