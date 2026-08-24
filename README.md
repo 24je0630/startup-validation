@@ -77,5 +77,18 @@ The frontend server runs on `http://localhost:5173` by default.
 You can verify the backend is running by navigating to:
 `http://localhost:5001/api/health`
 
+## Authentication & Authorization
+Stage 3 adds robust authentication and authorization using JWT, bcrypt, and Zod.
+- **Registration**: `POST /api/auth/register` (name, username, email, password)
+- **Login**: `POST /api/auth/login` (email/username, password)
+- **Current User**: `GET /api/auth/me`
+- **Logout**: `POST /api/auth/logout`
+
+Environment Variables Required:
+```env
+JWT_SECRET=your-development-secret
+```
+Frontend state is managed by `AuthContext` and restricts access to `/dashboard` and `/profile`.
+
 ## Current Development Stage
-**Stage 2** - PostgreSQL + Prisma Database Setup Completed.
+**Stage 3** - Authentication and Authorization Completed.
