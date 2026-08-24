@@ -22,6 +22,30 @@ startup-validation/
 └── README.md            # This documentation
 ```
 
+## Database Setup
+This project uses PostgreSQL and Prisma ORM.
+
+1. Create a PostgreSQL database locally or on a cloud provider.
+2. Update the `.env` file in the root with your credentials:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/startup_validation?schema=public"
+```
+3. Generate the Prisma Client:
+```bash
+cd server
+npx prisma generate
+```
+4. Create and run migrations:
+```bash
+cd server
+npx prisma migrate dev --name initial_schema
+```
+5. Seed the database with sample data:
+```bash
+cd server
+npx prisma db seed
+```
+
 ## How to Install Dependencies
 **Backend:**
 ```bash
@@ -54,4 +78,4 @@ You can verify the backend is running by navigating to:
 `http://localhost:5001/api/health`
 
 ## Current Development Stage
-**Stage 1** - Project Architecture and Initial Setup Completed.
+**Stage 2** - PostgreSQL + Prisma Database Setup Completed.
